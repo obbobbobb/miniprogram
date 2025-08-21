@@ -1,0 +1,97 @@
+<view class="checkout-container">
+  <view class="page-header">
+    <text class="page-title">确认订单</text>
+  </view>
+
+  <view class="address-section" bindtap="selectAddress">
+    <view class="address-icon">📍</view>
+    <view class="address-info" wx:if="{{selectedAddress}}">
+      <view class="address-name">{{selectedAddress.name}} {{selectedAddress.phone}}</view>
+      <view class="address-detail">{{selectedAddress.province}} {{selectedAddress.city}} {{selectedAddress.district}} {{selectedAddress.detail}}</view>
+    </view>
+    <view class="address-placeholder" wx:else>
+      请选择收货地址
+    </view>
+    <view class="address-arrow">›</view>
+  </view>
+
+  <view class="goods-section">
+    <view class="section-title">
+      <text>商品信息</text>
+      <text class="item-count">共{{goodsList.length}}件</text>
+    </view>
+    
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{goodsList}}" wx:key="id">
+        <image class="goods-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="goods-info">
+          <text class="goods-title">{{item.title}}</text>
+          <text class="goods-spec" wx:if="{{item.spec}}">{{item.spec}}</text>
+          <view class="goods-price-quantity">
+            <text class="goods-price">¥{{item.price}}</text>
+            <text class="goods-quantity">x{{item.quantity}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="delivery-section">
+    <view class="section-title">
+      <text>配送方式</text>
+    </view>
+    <view class="delivery-options">
+      <radio-group class="delivery-radio" bindchange="onDeliveryChange">
+        <label class="delivery-option" wx:for="{{deliveryOptions}}" wx:key="value">
+          <radio value="{{item.value}}" checked="{{item.checked}}" color="#FF6700"></radio>
+          <view class="delivery-info">
+            <text class="delivery-name">{{item.name}}</text>
+            <text class="delivery-price">{{item.price > 0 ? '¥' + item.price : '免费'}}</text>
+          </view>
+        </label>
+      </radio-group>
+    </view>
+  </view>
+
+  <view class="remark-section">
+    <view class="section-title">
+      <text>订单备注</text>
+    </view>
+    <textarea 
+      class="remark-input" 
+      placeholder="选填，可填写订单备注信息"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      maxlength="100"
+    ></textarea>
+  </view>
+
+  <view class="price-section">
+    <view class="price-item">
+      <text class="price-label">商品金额</text>
+      <text class="price-value">¥{{totalAmount}}</text>
+    </view>
+    <view class="price-item">
+      <text class="price-label">配送费用</text>
+      <text class="price-value">¥{{deliveryFee}}</text>
+    </view>
+    <view class="price-item" wx:if="{{discountAmount > 0}}">
+      <text class="price-label">优惠金额</text>
+      <text class="price-value">-¥{{discountAmount}}</text>
+    </view>
+    <view class="price-total">
+      <text class="total-label">实付金额</text>
+      <text class="total-value">¥{{finalAmount}}</text>
+    </view>
+  </view>
+
+  <view class="checkout-footer">
+    <view class="final-info">
+      <text class="final-amount">实付: </text>
+      <text class="final-price">¥{{finalAmount}}</text>
+    </view>
+    <button class="submit-btn" bindtap="submitOrder" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '提交订单'}}
+    </button>
+  </view>
+</view>

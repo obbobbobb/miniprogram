@@ -1,0 +1,22 @@
+<!-- 用户信息 -->
+  <view class="user-info">
+    <image class="avatar" src="{{avatarUrl || '../../images/default-avatar.png'}}"></image>
+    <text wx:if="{{!isLogin}}" class="username">未登录</text>
+    <text wx:else class="username">{{nickName}}</text>
+    <text wx:if="{{isLogin}}" class="welcome-text">欢迎回来！</text>
+  </view>
+
+  <!-- 登录注册按钮 -->
+  <view class="btn-group">
+    <button wx:if="{{!isLogin}}" type="primary" bindtap="onLogin">登录</button>
+    <button wx:if="{{!isLogin}}" bindtap="onRegister">注册</button>
+    <button wx:else type="warn" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <!-- 其他功能入口 -->
+  <view class="menu-list">
+    <navigator url="" class="menu-item">
+      <text>联系QQ:  2648621303</text>
+      <icon type="arrowright" size="16"></icon>
+    </navigator>
+  </view>

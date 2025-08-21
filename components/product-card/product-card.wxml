@@ -1,0 +1,9 @@
+<view class="product-card" bindtap="onProductClick">
+  <image class="product-image" src="{{product.image}}" mode="aspectFill"></image>
+  <view class="product-info">
+    <text class="product-title">{{product.title}}</text>
+    <text class="product-description" wx:if="{{product.description}}">{{product.description}}</text>
+    <text class="product-price">¥{{product.price}}</text>
+
+  </view>
+</view>

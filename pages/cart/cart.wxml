@@ -1,0 +1,61 @@
+<!-- 购物车页面 -->
+<view class="cart-container">
+  <!-- 未登录状态 -->
+  <view wx:if="{{!isLoggedIn}}" class="login-prompt">
+    <image src="/images/default-avatar.png" mode="aspectFit"></image>
+    <text class="prompt-text">请先登录查看购物车</text>
+    <button class="login-btn" bindtap="navigateToLogin">立即登录</button>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view wx:else>
+    <!-- 购物车为空 -->
+    <view wx:if="{{cartItems.length === 0}}" class="empty-cart">
+      <image src="/images/empty-cart.png" mode="aspectFit"></image>
+      <text class="empty-text">购物车还是空的</text>
+      <button class="shop-btn" bindtap="navigateToIndex">去逛逛</button>
+    </view>
+
+    <!-- 购物车有商品 -->
+    <view wx:else class="cart-content">
+      <!-- 商品列表 -->
+      <scroll-view class="cart-list" scroll-y>
+        <view class="cart-item" wx:for="{{cartItems}}" wx:key="id">
+          <checkbox-group class="checkbox-group" bindchange="onSelectChange" data-id="{{item.id}}">
+            <checkbox value="{{item.id}}" checked="{{item.selected}}" color="#FF6700"></checkbox>
+          </checkbox-group>
+          
+          <image class="item-image" src="{{item.image}}" mode="aspectFill"></image>
+          
+          <view class="item-info">
+            <text class="item-title">{{item.title}}</text>
+            <text class="item-price">¥{{item.price}}</text>
+            <view class="item-controls">
+              <button class="quantity-btn" bindtap="decreaseQuantity" data-id="{{item.id}}" disabled="{{item.quantity <= 1}}">-</button>
+              <text class="quantity">{{item.quantity}}</text>
+              <button class="quantity-btn" bindtap="increaseQuantity" data-id="{{item.id}}">+</button>
+            </view>
+          </view>
+          
+          <text class="delete-btn" bindtap="deleteItem" data-id="{{item.id}}">删除</text>
+        </view>
+      </scroll-view>
+
+      <!-- 底部结算 -->
+      <view class="cart-footer">
+        <view class="select-all">
+          <checkbox-group bindchange="onSelectAllChange">
+            <checkbox value="all" checked="{{selectAll}}" color="#FF6700">全选</checkbox>
+          </checkbox-group>
+        </view>
+        
+        <view class="total-info">
+          <text class="total-text">合计: </text>
+          <text class="total-price">¥{{totalPrice}}</text>
+        </view>
+        
+        <button class="checkout-btn" disabled="{{selectedCount === 0}}" bindtap="checkout">结算({{selectedCount}})</button>
+      </view>
+    </view>
+  </view>
+</view>

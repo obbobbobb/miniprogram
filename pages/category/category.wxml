@@ -1,0 +1,37 @@
+<!-- 搜索框 -->
+  <view class="search-bar">
+    <input placeholder="搜索商品" confirm-type="search" bindconfirm="onSearch"/>
+    <icon type="search" size="16"></icon>
+  </view>
+
+  <view class="category-container">
+    <!-- 侧边导航栏 -->
+    <scroll-view class="sidebar" scroll-y>
+      <block wx:for="{{categories}}" wx:key="id">
+        <view 
+          class="sidebar-item {{activeCategory === item.id ? 'active' : ''}}"
+          bindtap="switchCategory"
+          data-id="{{item.id}}"
+        >
+          {{item.name}}
+        </view>
+      </block>
+    </scroll-view>
+
+    <!-- 商品列表 -->
+    <scroll-view 
+      class="goods-container" 
+      scroll-y 
+      bindscrolltolower="onReachBottom"
+    >
+      <view class="goods-list">
+        <block wx:for="{{goodsList}}" wx:key="id">
+          <product-card
+            product="{{item}}"
+          ></product-card>
+        </block>
+      </view>
+      <view wx:if="{{loading}}" class="loading">加载中...</view>
+      <view wx:if="{{noMore}}" class="no-more">没有更多了</view>
+    </scroll-view>
+  </view>

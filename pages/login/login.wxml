@@ -1,0 +1,41 @@
+<view class="login-container">
+  <view class="login-header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <text class="app-name">小程序商城示例</text>
+    <text class="slogan">开启恁的购物之旅</text>
+  </view>
+
+  <view class="login-content">
+    <view class="login-box">
+      <text class="title">登录账号</text>
+      <text class="subtitle">使用微信账号快速登录</text>
+      
+      <button 
+        class="wechat-login-btn {{loading ? 'loading' : ''}}" 
+        bindtap="onWeChatLogin"
+        loading="{{loading}}"
+        disabled="{{loading}}"
+      >
+        <image class="wechat-icon" src="/images/wechat-icon.png"></image>
+        微信一键登录
+      </button>
+
+      <view class="divider">
+        <view class="line"></view>
+        <text class="text">其他方式</text>
+        <view class="line"></view>
+      </view>
+
+      <button class="skip-btn" bindtap="skipLogin">
+        暂不登录
+      </button>
+    </view>
+  </view>
+
+  <view class="login-footer">
+    <text class="agreement">
+      登录即表示您同意
+      <text class="link">《用户协议》和《隐私政策》假</text>
+    </text>
+  </view>
+</view>
